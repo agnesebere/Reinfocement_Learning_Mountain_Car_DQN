@@ -1,0 +1,53 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE settings
+.vscode/
+.idea/
+.trae/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# TensorBoard and training logs
+logs/
+runs/
+tensorboard/
+*.tfevents.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build and distribution files
+build/
+dist/
+*.egg-info/
+
+# Test and coverage cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor temporary files
+*.swp
+*.swo
+*~

@@ -1,0 +1,10 @@
+
+stable-baselines3
+gymnasium[classic-control]
+torch
+numpy
+pandas
+matplotlib
+tensorboard
+tqdm
+rich
