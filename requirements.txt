@@ -8,3 +8,4 @@ matplotlib
 tensorboard
 tqdm
 rich
+imageio

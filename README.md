@@ -223,6 +223,21 @@ The following results were obtained from the evaluation of the four retrained mo
 | Forward | -200.00 | 200.00 | 0/20 | 0% |
 | Adaptive | -166.35 | 166.35 | 15/20 | 75% |
 
+### Training Performance
+
+The following TensorBoard curves compare the learning progress of the four reward strategies over approximately 300,000 training timesteps.
+
+![MountainCar DQN Training Curves](results/tensorboard_training_curves.png)
+
+The charts show the progression of:
+
+- **Mean Episode Reward:** How the average training reward changed during learning.
+- **Mean Episode Length:** How the average number of timesteps per episode changed during learning.
+
+The Adaptive strategy achieved the highest final recorded training episode reward, while the Uphill strategy achieved the best evaluation success rate.
+
+This illustrates why training reward alone should not determine which policy performs best. Evaluation using the original environment provides a more direct measure of task performance.
+
 ### Training Metrics
 
 The final recorded TensorBoard metrics for the retrained models were:
@@ -235,6 +250,22 @@ The final recorded TensorBoard metrics for the retrained models were:
 | Adaptive | 143.53 | -79.06 | 0.009894 |
 
 These are training metrics and should not be confused with the original-environment evaluation results.
+
+### Trained Agent Demonstration
+
+The following animation demonstrates the best-performing Uphill DQN agent navigating the MountainCar environment and successfully reaching the goal.
+
+![Uphill DQN Agent Demonstration](results/uphill_agent_demo.gif)
+
+**Demonstration results:**
+
+| Metric | Result |
+|---|---|
+| Reward strategy | Uphill |
+| Evaluation seed | 1000 |
+| Steps to goal | 143 |
+| Total original environment reward | -143 |
+| Goal reached | Yes |
 
 ## 9. Results Analysis and Discussion
 
@@ -282,9 +313,18 @@ However, the evaluation involved 20 episodes per strategy and one training seed.
 Reinfocement_Learning_Mountain_Car_DQN/
 │
 ├── models/
-│   ├── baseline/
-│   ├── initial_experiments/
-│   └── reward_strategies/
+│   ├── dqn_mountaincar_baseline.zip
+│   ├── dqn_mountaincar_exp1.zip
+│   ├── dqn_mountaincar_exp2.zip
+│   ├── dqn_mountaincar_exp3.zip
+│   ├── dqn_mountaincar_exp4.zip
+│   ├── dqn_mountaincar_progress.zip
+│   ├── dqn_mountaincar_combined.zip
+│   ├── dqn_mountaincar_velocity.zip
+│   ├── dqn_mountaincar_uphill.zip
+│   ├── dqn_mountaincar_forward.zip
+│   ├── dqn_mountaincar_adaptive.zip
+│   └── ... retrained model files
 │
 ├── src/
 │   ├── environment.py
@@ -302,15 +342,19 @@ Reinfocement_Learning_Mountain_Car_DQN/
 │   ├── train_exp3.py
 │   └── train_exp4.py
 │
+├── results/
+│   ├── tensorboard_training_curves.png
+│   └── uphill_agent_demo.gif
+│
 ├── mountain_car_experiments.py
 ├── mountain_car_experiments2.py
 ├── evaluate_retrained_models.py
+├── create_training_curves.py
+├── create_agent_demo.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
-
-*Note: The model subdirectories represent the proposed organisation of the saved models.*
 
 ## 11. Technologies Used
 
@@ -319,8 +363,10 @@ Reinfocement_Learning_Mountain_Car_DQN/
 - **Stable-Baselines3:** DQN implementation.
 - **PyTorch:** Deep learning framework.
 - **NumPy:** Numerical computations.
+- **Pandas:** Data handling.
 - **Matplotlib:** Data visualisation.
 - **TensorBoard:** Training metrics and monitoring.
+- **ImageIO:** GIF generation.
 - **Git and GitHub:** Version control and project hosting.
 
 ## 12. Installation and Usage
@@ -328,7 +374,7 @@ Reinfocement_Learning_Mountain_Car_DQN/
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/agnesebere/Reinfocement_Learning_Mountain_Car_DQN.git
 cd Reinfocement_Learning_Mountain_Car_DQN
 ```
 
@@ -366,7 +412,33 @@ python mountain_car_experiments2.py
 python evaluate_retrained_models.py
 ```
 
-### Step 6: Monitor training with TensorBoard
+### Step 6: Generate training curves
+
+After training and retaining the corresponding TensorBoard event logs, run:
+
+```bash
+python create_training_curves.py
+```
+
+The generated chart will be saved to:
+
+```text
+results/tensorboard_training_curves.png
+```
+
+### Step 7: Generate the agent demonstration
+
+```bash
+python create_agent_demo.py
+```
+
+The generated GIF will be saved to:
+
+```text
+results/uphill_agent_demo.gif
+```
+
+### Step 8: Monitor training with TensorBoard
 
 ```bash
 tensorboard --logdir=logs
@@ -395,6 +467,8 @@ Four strategies were implemented and evaluated using the original environment.
 The uphill reward strategy achieved the strongest observed performance, reaching a 100% success rate across 20 evaluation episodes.
 
 The forward-only strategy failed to reach the goal, highlighting the importance of backward movement and momentum in solving the MountainCar problem.
+
+The TensorBoard training curves provide additional insight into how the different reward strategies influenced learning, while the animated demonstration shows the successful behaviour of the trained Uphill agent.
 
 Overall, the experiments demonstrate that reward engineering is an important consideration in reinforcement learning and that a carefully designed reward signal can encourage more effective agent behaviour.
 
